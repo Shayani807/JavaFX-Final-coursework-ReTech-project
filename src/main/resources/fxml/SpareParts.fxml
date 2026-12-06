@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.SparePartsController"
+            stylesheets="@../css/spare-parts.css"
+            prefWidth="1200.0"
+            prefHeight="750.0"
+            styleClass="spare-root">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="235.0"
+              spacing="15.0"
+              styleClass="sidebar">
+
+            <VBox spacing="5.0" styleClass="brand-area">
+                <Label text="ReTech" styleClass="brand-title"/>
+                <Label text="REPAIR MANAGEMENT"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <Button text="Dashboard"
+                    onAction="#handleDashboard"
+                    styleClass="menu-button"/>
+
+            <Button text="Customers"
+                    onAction="#handleCustomers"
+                    styleClass="menu-button"/>
+
+            <Button text="Device Intake"
+                    onAction="#handleDeviceIntake"
+                    styleClass="menu-button"/>
+
+            <Button text="Repair Management"
+                    onAction="#handleRepairManagement"
+                    styleClass="menu-button"/>
+
+            <Button text="Spare Parts"
+                    onAction="#handleSpareParts"
+                    styleClass="menu-button,active-menu"/>
+
+            <Button text="Parts Allocation"
+                    onAction="#handlePartsAllocation"
+                    styleClass="menu-button"/>
+
+            <Button text="Invoice &amp; Payment"
+                    onAction="#handleInvoicePayment"
+                    styleClass="menu-button"/>
+
+            <Button text="Repair History"
+                    onAction="#handleRepairHistory"
+                    styleClass="menu-button"/>
+
+            <Button text="Reports"
+                    onAction="#handleReports"
+                    styleClass="menu-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout"
+                    onAction="#handleLogout"
+                    styleClass="logout-button"/>
+
+            <Label text="ReTech Management System"
+                   styleClass="sidebar-footer"/>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    styleClass="main-scroll"
+                    hbarPolicy="NEVER">
+
+            <VBox spacing="20.0"
+                  styleClass="main-content">
+
+                <padding>
+                    <Insets top="25" right="30"
+                            bottom="25" left="30"/>
+                </padding>
+
+                <!-- PAGE HEADER -->
+                <HBox alignment="CENTER_LEFT">
+
+                    <VBox spacing="5.0">
+                        <Label text="Spare Parts Management"
+                               styleClass="page-title"/>
+
+                        <Label text="Manage inventory, stock levels and spare parts"
+                               styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button text="Refresh"
+                            onAction="#handleRefresh"
+                            styleClass="refresh-button"/>
+
+                </HBox>
+
+                <!-- SUMMARY CARDS -->
+                <HBox spacing="15.0">
+
+                    <VBox spacing="8.0"
+                          styleClass="summary-card">
+
+                        <Label text="TOTAL PARTS"
+                               styleClass="summary-title"/>
+
+                        <Label fx:id="totalPartsLabel"
+                               text="0"
+                               styleClass="summary-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="8.0"
+                          styleClass="summary-card">
+
+                        <Label text="AVAILABLE STOCK"
+                               styleClass="summary-title"/>
+
+                        <Label fx:id="availableStockLabel"
+                               text="0"
+                               styleClass="summary-value"/>
+
+                    </VBox>
+
+                    <VBox spacing="8.0"
+                          styleClass="summary-card">
+
+                        <Label text="LOW STOCK ITEMS"
+                               styleClass="summary-title"/>
+
+                        <Label fx:id="lowStockLabel"
+                               text="0"
+                               styleClass="summary-value,warning-value"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <!-- FORM CARD -->
+                <VBox spacing="15.0"
+                      styleClass="form-card">
+
+                    <VBox spacing="5.0">
+                        <Label text="Spare Part Details"
+                               styleClass="section-title"/>
+
+                        <Label text="Add or update spare part information"
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- ROW 1 -->
+                    <GridPane hgap="18.0" vgap="12.0">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.33"/>
+                            <ColumnConstraints percentWidth="33.33"/>
+                            <ColumnConstraints percentWidth="33.34"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Part ID"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="partIdField"
+                                       promptText="Auto generated"
+                                       editable="false"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Part Code *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="partCodeField"
+                                       promptText="Enter part code"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="2"
+                              GridPane.rowIndex="0">
+
+                            <Label text="Part Name *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="partNameField"
+                                       promptText="Enter part name"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <!-- ROW 2 -->
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Category *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="categoryComboBox"
+                                      promptText="Select category"
+                                      maxWidth="Infinity"
+                                      styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Compatible Device"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="compatibleDeviceField"
+                                       promptText="e.g. Laptop / Phone"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="2"
+                              GridPane.rowIndex="1">
+
+                            <Label text="Unit Price (LKR) *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="unitPriceField"
+                                       promptText="Enter unit price"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <!-- ROW 3 -->
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="0"
+                              GridPane.rowIndex="2">
+
+                            <Label text="Stock Quantity *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="quantityField"
+                                       promptText="Enter stock quantity"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="1"
+                              GridPane.rowIndex="2">
+
+                            <Label text="Reorder Level *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="reorderLevelField"
+                                       promptText="Enter reorder level"
+                                       styleClass="input-field"/>
+
+                        </VBox>
+
+                        <VBox spacing="6.0"
+                              GridPane.columnIndex="2"
+                              GridPane.rowIndex="2">
+
+                            <Label text="Stock Status"
+                                   styleClass="field-label"/>
+
+                            <Label fx:id="stockStatusLabel"
+                                   text="Select a part"
+                                   styleClass="stock-status-label"/>
+
+                        </VBox>
+
+                    </GridPane>
+
+                    <Separator/>
+
+                    <!-- BUTTONS -->
+                    <HBox spacing="10.0"
+                          alignment="CENTER_LEFT">
+
+                        <Button text="Add Part"
+                                onAction="#handleAddPart"
+                                styleClass="primary-button"/>
+
+                        <Button text="Update"
+                                onAction="#handleUpdatePart"
+                                styleClass="update-button"/>
+
+                        <Button text="Delete"
+                                onAction="#handleDeletePart"
+                                styleClass="delete-button"/>
+
+                        <Button text="Restock"
+                                onAction="#handleRestock"
+                                styleClass="restock-button"/>
+
+                        <Button text="Clear"
+                                onAction="#handleClear"
+                                styleClass="clear-button"/>
+
+                    </HBox>
+
+                    <Label fx:id="messageLabel"
+                           text=""
+                           wrapText="true"
+                           styleClass="message-label"/>
+
+                </VBox>
+
+                <!-- INVENTORY TABLE CARD -->
+                <VBox spacing="15.0"
+                      styleClass="table-card">
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12.0">
+
+                        <VBox spacing="4.0">
+                            <Label text="Spare Parts Inventory"
+                                   styleClass="section-title"/>
+
+                            <Label text="View and search all registered spare parts"
+                                   styleClass="section-subtitle"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <TextField fx:id="searchField"
+                                   promptText="Search by ID, code or name..."
+                                   prefWidth="260.0"
+                                   styleClass="search-field"
+                                   onAction="#handleSearch"/>
+
+                        <Button text="Search"
+                                onAction="#handleSearch"
+                                styleClass="search-button"/>
+
+                        <Button text="Clear Search"
+                                onAction="#handleClearSearch"
+                                styleClass="clear-search-button"/>
+
+                    </HBox>
+
+                    <TableView fx:id="partsTable"
+                               prefHeight="300.0"
+                               styleClass="parts-table">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+
+                        <columns>
+
+                            <TableColumn fx:id="partIdColumn"
+                                         text="ID"
+                                         prefWidth="55.0"/>
+
+                            <TableColumn fx:id="partCodeColumn"
+                                         text="Part Code"
+                                         prefWidth="100.0"/>
+
+                            <TableColumn fx:id="partNameColumn"
+                                         text="Part Name"
+                                         prefWidth="150.0"/>
+
+                            <TableColumn fx:id="categoryColumn"
+                                         text="Category"
+                                         prefWidth="110.0"/>
+
+                            <TableColumn fx:id="compatibleDeviceColumn"
+                                         text="Compatible Device"
+                                         prefWidth="130.0"/>
+
+                            <TableColumn fx:id="unitPriceColumn"
+                                         text="Unit Price"
+                                         prefWidth="100.0"/>
+
+                            <TableColumn fx:id="quantityColumn"
+                                         text="Quantity"
+                                         prefWidth="80.0"/>
+
+                            <TableColumn fx:id="reorderLevelColumn"
+                                         text="Reorder Level"
+                                         prefWidth="95.0"/>
+
+                            <TableColumn fx:id="stockStatusColumn"
+                                         text="Stock Status"
+                                         prefWidth="100.0"/>
+
+                        </columns>
+
+                        <placeholder>
+                            <Label text="No spare parts available"/>
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="●"
+                               style="-fx-text-fill: #dc8b27;"/>
+
+                        <Label text="Low stock: Available quantity is less than or equal to reorder level."
+                               styleClass="table-note"/>
+                    </HBox>
+
+                </VBox>
+
+                <Label text="ReTech Electronic Device Repair Management System"
+                       styleClass="copyright-text"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

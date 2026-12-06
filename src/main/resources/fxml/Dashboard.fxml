@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.DashboardController"
+            prefWidth="1200"
+            prefHeight="750"
+            minWidth="0"
+            minHeight="0"
+            styleClass="dashboard-css"
+            stylesheets="@../css/dashboard.css">
+
+    <left>
+        <VBox prefWidth="245"
+              minWidth="245"
+              maxWidth="245"
+              minHeight="0"
+              spacing="8"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="18" right="14" bottom="15" left="14"/>
+            </padding>
+
+            <HBox spacing="10"
+                  alignment="CENTER_LEFT"
+                  styleClass="brand-area">
+
+                <Label text="⚙"
+                       styleClass="brand-logo-icon"/>
+
+                <VBox spacing="2">
+                    <Label text="ReTech"
+                           styleClass="brand-title"/>
+
+                    <Label text="Repair • Restore • Return"
+                           styleClass="brand-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <ScrollPane fitToWidth="true"
+                        fitToHeight="false"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        minHeight="0"
+                        VBox.vgrow="ALWAYS"
+                        style="-fx-background-color: transparent;
+                               -fx-background: transparent;
+                               -fx-padding: 0;">
+
+                <content>
+                    <VBox spacing="8" fillWidth="true">
+
+                        <Button text="⌂    Dashboard"
+                                onAction="#handleDashboard"
+                                styleClass="menu-button, active-menu"
+                                maxWidth="Infinity"/>
+
+                        <Button text="👥    Customers"
+                                onAction="#handleCustomers"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="📱    Device Intake"
+                                onAction="#handleDeviceIntake"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="🔧    Repair Management"
+                                onAction="#handleRepairManagement"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="📦    Spare Parts"
+                                onAction="#handleSpareParts"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="🧩    Parts Allocation"
+                                onAction="#handlePartsAllocation"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="🧾    Invoice &amp; Payment"
+                                onAction="#handleInvoicePayment"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="🕒    Repair History"
+                                onAction="#handleRepairHistory"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                        <Button text="📊    Reports"
+                                onAction="#handleReports"
+                                styleClass="menu-button"
+                                maxWidth="Infinity"/>
+
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <Separator styleClass="sidebar-separator"/>
+
+            <Button text="↪    Logout"
+                    onAction="#handleLogout"
+                    styleClass="logout-button"
+                    maxWidth="Infinity"/>
+
+            <VBox spacing="2"
+                  alignment="CENTER"
+                  styleClass="sidebar-quote-box">
+
+                <Label text="“Your Device"
+                       styleClass="quote-text"/>
+
+                <Label text="Our Priority....”"
+                       styleClass="quote-text"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="dashboardBackground"
+                   minWidth="0"
+                   minHeight="0"
+                   styleClass="main-bg">
+
+            <ImageView fitWidth="${dashboardBackground.width}"
+                       fitHeight="${dashboardBackground.height}"
+                       preserveRatio="false"
+                       managed="false"
+                       opacity="0.10"
+                       mouseTransparent="true">
+
+                <image>
+                    <Image url="@../images/dashboard-bg.png"/>
+                </image>
+            </ImageView>
+
+            <ScrollPane fx:id="dashboardScroll"
+                        fitToWidth="true"
+                        fitToHeight="false"
+                        pannable="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        minWidth="0"
+                        minHeight="0"
+                        maxWidth="Infinity"
+                        maxHeight="Infinity"
+                        styleClass="dashboard-scroll">
+
+                <content>
+                    <VBox spacing="18"
+                          fillWidth="true"
+                          minWidth="0"
+                          maxWidth="Infinity"
+                          styleClass="main-content">
+
+                        <padding>
+                            <Insets top="22"
+                                    right="20"
+                                    bottom="25"
+                                    left="20"/>
+                        </padding>
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="12">
+
+                            <VBox spacing="5"
+                                  minWidth="0"
+                                  HBox.hgrow="ALWAYS">
+
+                                <Label text="Dashboard"
+                                       styleClass="page-title"/>
+
+                                <Label text="Welcome to ReTech Repair Management System"
+                                       wrapText="true"
+                                       styleClass="page-subtitle"/>
+                            </VBox>
+
+                            <Label text="👤  System Administrator"
+                                   styleClass="user-pill"/>
+                        </HBox>
+
+                        <GridPane hgap="12"
+                                  vgap="12"
+                                  minWidth="0"
+                                  maxWidth="Infinity">
+
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="25"
+                                                   hgrow="ALWAYS"
+                                                   minWidth="0"/>
+
+                                <ColumnConstraints percentWidth="25"
+                                                   hgrow="ALWAYS"
+                                                   minWidth="0"/>
+
+                                <ColumnConstraints percentWidth="25"
+                                                   hgrow="ALWAYS"
+                                                   minWidth="0"/>
+
+                                <ColumnConstraints percentWidth="25"
+                                                   hgrow="ALWAYS"
+                                                   minWidth="0"/>
+                            </columnConstraints>
+
+                            <VBox GridPane.columnIndex="0"
+                                  spacing="6"
+                                  minWidth="0"
+                                  prefHeight="130"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card, card-customers">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="6">
+
+                                    <Label text="Total Customers"
+                                           wrapText="true"
+                                           minWidth="0"
+                                           HBox.hgrow="ALWAYS"
+                                           maxWidth="Infinity"
+                                           styleClass="stat-heading"/>
+
+                                    <Label text="👥"
+                                           style="-fx-font-size: 18px;"
+                                           styleClass="stat-icon, icon-blue"/>
+                                </HBox>
+
+                                <Label fx:id="totalCustomersLabel"
+                                       text="0"
+                                       styleClass="stat-number"/>
+
+                                <Label text="Registered customers"
+                                       wrapText="true"
+                                       styleClass="stat-sub"/>
+
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="1"
+                                  spacing="6"
+                                  minWidth="0"
+                                  prefHeight="130"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card, card-repairs">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="6">
+
+                                    <Label text="Total Repairs"
+                                           wrapText="true"
+                                           minWidth="0"
+                                           HBox.hgrow="ALWAYS"
+                                           maxWidth="Infinity"
+                                           styleClass="stat-heading"/>
+
+                                    <Label text="🔧"
+                                           style="-fx-font-size: 18px;"
+                                           styleClass="stat-icon, icon-orange"/>
+                                </HBox>
+
+                                <Label fx:id="totalRepairsLabel"
+                                       text="0"
+                                       styleClass="stat-number"/>
+
+                                <Label text="All repair jobs"
+                                       wrapText="true"
+                                       styleClass="stat-sub"/>
+
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="2"
+                                  spacing="6"
+                                  minWidth="0"
+                                  prefHeight="130"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card, card-pending">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="6">
+
+                                    <Label text="Pending Repairs"
+                                           wrapText="true"
+                                           minWidth="0"
+                                           HBox.hgrow="ALWAYS"
+                                           maxWidth="Infinity"
+                                           styleClass="stat-heading"/>
+
+                                    <Label text="🕒"
+                                           style="-fx-font-size: 18px;"
+                                           styleClass="stat-icon, icon-red"/>
+                                </HBox>
+
+                                <Label fx:id="pendingRepairsLabel"
+                                       text="0"
+                                       styleClass="stat-number"/>
+
+                                <Label text="Waiting to complete"
+                                       wrapText="true"
+                                       styleClass="stat-sub"/>
+
+                            </VBox>
+
+                            <VBox GridPane.columnIndex="3"
+                                  spacing="6"
+                                  minWidth="0"
+                                  prefHeight="130"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card, card-completed">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="6">
+
+                                    <Label text="Completed Repairs"
+                                           wrapText="true"
+                                           minWidth="0"
+                                           HBox.hgrow="ALWAYS"
+                                           maxWidth="Infinity"
+                                           styleClass="stat-heading"/>
+
+                                    <Label text="✅"
+                                           style="-fx-font-size: 18px;"
+                                           styleClass="stat-icon, icon-green"/>
+                                </HBox>
+
+                                <Label fx:id="completedRepairsLabel"
+                                       text="0"
+                                       styleClass="stat-number"/>
+
+                                <Label text="Successfully done"
+                                       wrapText="true"
+                                       styleClass="stat-sub"/>
+
+                            </VBox>
+
+                        </GridPane>
+
+                        <VBox spacing="12"
+                              minWidth="0"
+                              maxWidth="Infinity"
+                              styleClass="chart-card">
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="10">
+
+                                <Label text="◉"
+                                       styleClass="chart-icon"/>
+
+                                <VBox spacing="3">
+
+                                    <Label text="Repair Status Distribution"
+                                           styleClass="chart-title"/>
+
+                                    <Label text="Overview of all repair job statuses"
+                                           wrapText="true"
+                                           styleClass="chart-subtitle"/>
+                                </VBox>
+
+                            </HBox>
+
+                            <PieChart fx:id="repairStatusChart"
+                                      animated="true"
+                                      legendVisible="true"
+                                      labelsVisible="false"
+                                      startAngle="90"
+                                      clockwise="true"
+                                      minWidth="0"
+                                      maxWidth="Infinity"
+                                      prefHeight="250"
+                                      minHeight="220"
+                                      maxHeight="280"/>
+
+                        </VBox>
+
+                        <VBox spacing="12"
+                              minWidth="0"
+                              maxWidth="Infinity"
+                              styleClass="table-card">
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="10">
+
+                                <VBox spacing="3">
+
+                                    <Label text="Recent Repairs"
+                                           styleClass="section-title"/>
+
+                                    <Label text="Latest repair records"
+                                           styleClass="chart-subtitle"/>
+                                </VBox>
+
+                                <Region HBox.hgrow="ALWAYS"/>
+
+                                <Button text="⟳  Refresh"
+                                        onAction="#handleRefresh"
+                                        styleClass="refresh-button"/>
+
+                            </HBox>
+
+                            <TableView fx:id="recentRepairsTable"
+                                       minWidth="0"
+                                       maxWidth="Infinity"
+                                       prefHeight="240"
+                                       minHeight="200"
+                                       styleClass="repairs-table">
+
+                                <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                                </columnResizePolicy>
+
+                                <placeholder>
+                                    <Label text="No repair records available"/>
+                                </placeholder>
+
+                                <columns>
+
+                                    <TableColumn fx:id="repairRefColumn"
+                                                 text="Repair Ref"
+                                                 minWidth="70"
+                                                 prefWidth="110"/>
+
+                                    <TableColumn fx:id="customerColumn"
+                                                 text="Customer"
+                                                 minWidth="90"
+                                                 prefWidth="160"/>
+
+                                    <TableColumn fx:id="deviceColumn"
+                                                 text="Device"
+                                                 minWidth="70"
+                                                 prefWidth="110"/>
+
+                                    <TableColumn fx:id="brandColumn"
+                                                 text="Brand"
+                                                 minWidth="60"
+                                                 prefWidth="100"/>
+
+                                    <TableColumn fx:id="statusColumn"
+                                                 text="Status"
+                                                 minWidth="90"
+                                                 prefWidth="150"/>
+
+                                    <TableColumn fx:id="dateColumn"
+                                                 text="Date"
+                                                 minWidth="80"
+                                                 prefWidth="110"/>
+
+                                </columns>
+
+                            </TableView>
+
+                        </VBox>
+
+                    </VBox>
+                </content>
+
+            </ScrollPane>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

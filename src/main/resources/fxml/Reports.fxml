@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.ReportsController"
+            prefWidth="1200" prefHeight="750"
+            stylesheets="@../css/reports.css"
+            styleClass="reports-root">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="235" styleClass="sidebar" spacing="12">
+
+            <VBox spacing="5" styleClass="brand-section">
+                <Label text="ReTech" styleClass="brand-title"/>
+                <Label text="REPAIR MANAGEMENT" styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Separator/>
+
+            <Button text="Dashboard" onAction="#handleDashboard"
+                    styleClass="menu-button"/>
+            <Button text="Customers" onAction="#handleCustomers"
+                    styleClass="menu-button"/>
+            <Button text="Device Intake" onAction="#handleDeviceIntake"
+                    styleClass="menu-button"/>
+            <Button text="Repair Management" onAction="#handleRepairManagement"
+                    styleClass="menu-button"/>
+            <Button text="Spare Parts" onAction="#handleSpareParts"
+                    styleClass="menu-button"/>
+            <Button text="Parts Allocation" onAction="#handlePartsAllocation"
+                    styleClass="menu-button"/>
+            <Button text="Invoice &amp; Payment" onAction="#handleInvoicePayment"
+                    styleClass="menu-button"/>
+            <Button text="Repair History" onAction="#handleRepairHistory"
+                    styleClass="menu-button"/>
+            <Button text="Reports" onAction="#handleReports"
+                    styleClass="menu-button active-menu-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout" onAction="#handleLogout"
+                    styleClass="logout-button"/>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+
+            <VBox spacing="22" styleClass="main-content">
+
+                <VBox spacing="5">
+                    <Label text="Reports &amp; Analytics"
+                           styleClass="page-title"/>
+                    <Label text="Repair center performance and business insights"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- DATE FILTER -->
+                <HBox spacing="12" alignment="CENTER_LEFT"
+                      styleClass="filter-card">
+
+                    <VBox spacing="5">
+                        <Label text="From Date"/>
+                        <DatePicker fx:id="fromDatePicker"
+                                    prefWidth="150"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="To Date"/>
+                        <DatePicker fx:id="toDatePicker"
+                                    prefWidth="150"/>
+                    </VBox>
+
+                    <Button text="Apply Filter"
+                            onAction="#handleApplyFilter"
+                            styleClass="primary-button"/>
+
+                    <Button text="Reset"
+                            onAction="#handleResetFilter"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Refresh"
+                            onAction="#handleRefresh"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+                <!-- SUMMARY CARDS -->
+                <GridPane hgap="15" vgap="15">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <VBox styleClass="stat-card" spacing="10"
+                          GridPane.columnIndex="0">
+                        <Label text="TOTAL REPAIRS" styleClass="stat-title"/>
+                        <Label fx:id="totalRepairsLabel"
+                               text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" spacing="10"
+                          GridPane.columnIndex="1">
+                        <Label text="COMPLETED REPAIRS"
+                               styleClass="stat-title"/>
+                        <Label fx:id="completedRepairsLabel"
+                               text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" spacing="10"
+                          GridPane.columnIndex="2">
+                        <Label text="TOTAL REVENUE"
+                               styleClass="stat-title"/>
+                        <Label fx:id="totalRevenueLabel"
+                               text="Rs. 0.00" styleClass="stat-value"/>
+                    </VBox>
+
+                    <VBox styleClass="stat-card" spacing="10"
+                          GridPane.columnIndex="3">
+                        <Label text="LOW STOCK ITEMS"
+                               styleClass="stat-title"/>
+                        <Label fx:id="lowStockLabel"
+                               text="0" styleClass="stat-value"/>
+                    </VBox>
+
+                </GridPane>
+
+                <!-- PIE CHART ONLY - BIG & CENTERED -->
+                <VBox spacing="14" styleClass="chart-card" alignment="CENTER">
+                    <Label text="Repair Status Summary"
+                           styleClass="section-title"/>
+
+                    <PieChart fx:id="repairStatusChart"
+                              prefHeight="480"
+                              prefWidth="750"
+                              legendVisible="true"
+                              labelsVisible="true"
+                              animated="true"
+                              startAngle="90"
+                              clockwise="true" />
+                </VBox>
+
+                <!-- LOW STOCK TABLE -->
+                <VBox spacing="12" styleClass="table-card">
+
+                    <Label text="Low Stock Spare Parts"
+                           styleClass="section-title"/>
+
+                    <TableView fx:id="lowStockTable"
+                               prefHeight="230">
+
+                        <columns>
+                            <TableColumn fx:id="partCodeColumn"
+                                         text="Part Code"
+                                         prefWidth="150"/>
+
+                            <TableColumn fx:id="partNameColumn"
+                                         text="Part Name"
+                                         prefWidth="230"/>
+
+                            <TableColumn fx:id="quantityColumn"
+                                         text="Available Quantity"
+                                         prefWidth="170"/>
+
+                            <TableColumn fx:id="reorderLevelColumn"
+                                         text="Reorder Level"
+                                         prefWidth="150"/>
+                        </columns>
+
+                    </TableView>
+
+                </VBox>
+
+                <Label fx:id="messageLabel"
+                       text=""
+                       styleClass="message-label"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,258 @@
+/* =====================================
+   RETECH LOGIN - MAIN WINDOW
+===================================== */
+
+.login-root {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Segoe UI";
+}
+
+
+/* =====================================
+   LEFT IMAGE PANEL
+===================================== */
+
+.image-wrapper {
+    -fx-background-color: #071a38;
+    -fx-background-radius: 0;
+}
+
+
+/* =====================================
+   RIGHT LOGIN PANEL
+===================================== */
+
+.login-panel {
+    -fx-background-color: #ffffff;
+}
+
+
+/* =====================================
+   HEADING
+===================================== */
+
+.login-heading {
+    -fx-text-fill: #102a50;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.login-subheading {
+    -fx-text-fill: #718096;
+    -fx-font-size: 13px;
+}
+
+
+/* =====================================
+   STATUS MESSAGE
+===================================== */
+
+.status-label {
+    -fx-text-fill: #dc3545;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+
+/* =====================================
+   INPUT BOX
+===================================== */
+
+.input-box {
+    -fx-background-color: #f8fafc;
+
+    -fx-border-color: #dbe4ef;
+    -fx-border-width: 1.2px;
+
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+
+    -fx-padding: 0 12px;
+
+    -fx-pref-height: 50px;
+    -fx-min-height: 50px;
+    -fx-max-height: 50px;
+}
+
+.input-box:focused-within {
+    -fx-border-color: #1685e8;
+    -fx-border-width: 1.8px;
+
+    -fx-background-color: #ffffff;
+}
+
+
+/* =====================================
+   INPUT ICON
+===================================== */
+
+.field-icon {
+    -fx-font-size: 17px;
+}
+
+
+/* =====================================
+   TEXT FIELDS
+===================================== */
+
+.input-field {
+    -fx-background-color: transparent;
+
+    -fx-border-color: transparent;
+
+    -fx-text-fill: #1e293b;
+
+    -fx-font-size: 14px;
+
+    -fx-prompt-text-fill: #94a3b8;
+
+    -fx-pref-height: 46px;
+}
+
+.input-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+
+/* =====================================
+   SHOW / HIDE PASSWORD BUTTON
+===================================== */
+
+.eye-button {
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #64748b;
+
+    -fx-font-size: 16px;
+
+    -fx-cursor: hand;
+
+    -fx-padding: 5px;
+}
+
+.eye-button:hover {
+    -fx-text-fill: #1685e8;
+}
+
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-button {
+    -fx-background-color:
+        linear-gradient(to right, #1677d2, #0755a6);
+
+    -fx-background-radius: 10px;
+
+    -fx-text-fill: #ffffff;
+
+    -fx-font-size: 16px;
+
+    -fx-font-weight: bold;
+
+    -fx-pref-height: 50px;
+    -fx-min-height: 50px;
+
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(22, 119, 210, 0.20),
+        12,
+        0.2,
+        0,
+        4
+    );
+}
+
+.login-button:hover {
+    -fx-background-color:
+        linear-gradient(to right, #258ce9, #0866c5);
+
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(22, 119, 210, 0.35),
+        16,
+        0.25,
+        0,
+        5
+    );
+}
+
+.login-button:pressed {
+    -fx-background-color: #06458b;
+}
+
+
+/* =====================================
+   CLEAR AND RESET BUTTONS
+===================================== */
+
+.secondary-button {
+    -fx-background-color: #edf5ff;
+
+    -fx-background-radius: 9px;
+
+    -fx-border-color: #c9ddf5;
+
+    -fx-border-radius: 9px;
+
+    -fx-border-width: 1px;
+
+    -fx-text-fill: #145b9e;
+
+    -fx-font-size: 13px;
+
+    -fx-font-weight: bold;
+
+    -fx-pref-height: 45px;
+
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #dcecff;
+
+    -fx-border-color: #8abcf0;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #c6e0ff;
+}
+
+
+/* =====================================
+   OR DIVIDER
+===================================== */
+
+.or-label {
+    -fx-text-fill: #94a3b8;
+
+    -fx-font-weight: bold;
+
+    -fx-font-size: 13px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer-label {
+    -fx-text-fill: #64748b;
+
+    -fx-font-size: 11px;
+
+    -fx-font-weight: bold;
+}
+
+
+/* =====================================
+   BUTTON CURSOR
+===================================== */
+
+.button {
+    -fx-cursor: hand;
+}

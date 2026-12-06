@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.RepairPartsAllocationController"
+            prefWidth="1250.0"
+            prefHeight="780.0"
+            stylesheets="@../css/repair-parts-allocation.css"
+            styleClass="allocation-root">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="235.0" spacing="12.0"
+              styleClass="sidebar">
+
+            <padding>
+                <Insets top="28" right="16" bottom="20" left="16"/>
+            </padding>
+
+            <VBox spacing="5" styleClass="brand-area">
+                <Label text="ReTech" styleClass="brand-title"/>
+                <Label text="REPAIR MANAGEMENT"
+                       styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Separator/>
+
+            <Button text="Dashboard"
+                    onAction="#handleDashboard"
+                    styleClass="menu-button"/>
+
+            <Button text="Customers"
+                    onAction="#handleCustomers"
+                    styleClass="menu-button"/>
+
+            <Button text="Device Intake"
+                    onAction="#handleDeviceIntake"
+                    styleClass="menu-button"/>
+
+            <Button text="Repair Management"
+                    onAction="#handleRepairManagement"
+                    styleClass="menu-button"/>
+
+            <Button text="Spare Parts"
+                    onAction="#handleSpareParts"
+                    styleClass="menu-button"/>
+
+            <Button text="Parts Allocation"
+                    onAction="#handlePartsAllocation"
+                    styleClass="menu-button,active-menu"/>
+
+            <Button text="Invoice &amp; Payment"
+                    onAction="#handleInvoicePayment"
+                    styleClass="menu-button"/>
+
+            <Button text="Repair History"
+                    onAction="#handleRepairHistory"
+                    styleClass="menu-button"/>
+
+            <Button text="Reports"
+                    onAction="#handleReports"
+                    styleClass="menu-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout"
+                    onAction="#handleLogout"
+                    styleClass="logout-button"/>
+
+            <Label text="ReTech Management System"
+                   styleClass="sidebar-footer"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="allocation-scroll">
+
+            <VBox spacing="22" styleClass="main-content">
+
+                <padding>
+                    <Insets top="28" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- HEADER -->
+                <VBox spacing="6">
+                    <Label text="Repair Parts Allocation"
+                           styleClass="page-title"/>
+
+                    <Label text="Allocate spare parts to repair requests and manage stock usage."
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- SUMMARY CARDS -->
+                <HBox spacing="15">
+
+                    <VBox spacing="8" styleClass="summary-card">
+                        <Label text="TOTAL ALLOCATIONS"
+                               styleClass="summary-title"/>
+                        <Label fx:id="totalAllocationsLabel"
+                               text="0"
+                               styleClass="summary-value"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="summary-card">
+                        <Label text="TOTAL PARTS COST"
+                               styleClass="summary-title"/>
+                        <Label fx:id="totalPartsCostLabel"
+                               text="LKR 0.00"
+                               styleClass="summary-value"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="summary-card">
+                        <Label text="SELECTED REPAIR"
+                               styleClass="summary-title"/>
+                        <Label fx:id="selectedRepairLabel"
+                               text="Not Selected"
+                               styleClass="summary-value"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ALLOCATION FORM -->
+                <VBox spacing="18" styleClass="form-card">
+
+                    <VBox spacing="5">
+                        <Label text="Allocate Spare Parts"
+                               styleClass="section-title"/>
+
+                        <Label text="Select a repair and spare part to allocate."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <GridPane hgap="20" vgap="15">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <!-- REPAIR -->
+                        <VBox spacing="7" GridPane.columnIndex="0"
+                              GridPane.rowIndex="0">
+                            <Label text="Select Repair *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="repairComboBox"
+                                      promptText="Select repair"
+                                      maxWidth="Infinity"
+                                      styleClass="input-field"/>
+                        </VBox>
+
+                        <!-- SPARE PART -->
+                        <VBox spacing="7" GridPane.columnIndex="1"
+                              GridPane.rowIndex="0">
+                            <Label text="Select Spare Part *"
+                                   styleClass="field-label"/>
+
+                            <ComboBox fx:id="sparePartComboBox"
+                                      promptText="Select spare part"
+                                      maxWidth="Infinity"
+                                      styleClass="input-field"/>
+                        </VBox>
+
+                        <!-- STOCK -->
+                        <VBox spacing="7" GridPane.columnIndex="0"
+                              GridPane.rowIndex="1">
+                            <Label text="Available Stock"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="availableStockField"
+                                       editable="false"
+                                       promptText="Available quantity"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <!-- PRICE -->
+                        <VBox spacing="7" GridPane.columnIndex="1"
+                              GridPane.rowIndex="1">
+                            <Label text="Unit Price (LKR)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="unitPriceField"
+                                       editable="false"
+                                       promptText="Unit price"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <!-- QUANTITY -->
+                        <VBox spacing="7" GridPane.columnIndex="0"
+                              GridPane.rowIndex="2">
+                            <Label text="Requested Quantity *"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="quantityField"
+                                       promptText="Enter quantity"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                        <!-- LINE TOTAL -->
+                        <VBox spacing="7" GridPane.columnIndex="1"
+                              GridPane.rowIndex="2">
+                            <Label text="Estimated Line Total (LKR)"
+                                   styleClass="field-label"/>
+
+                            <TextField fx:id="lineTotalField"
+                                       editable="false"
+                                       promptText="0.00"
+                                       styleClass="input-field"/>
+                        </VBox>
+
+                    </GridPane>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+
+                        <Button text="Allocate Part"
+                                onAction="#handleAllocatePart"
+                                styleClass="primary-button"/>
+
+                        <Button text="Clear"
+                                onAction="#handleClear"
+                                styleClass="clear-button"/>
+
+                        <Button text="Refresh"
+                                onAction="#handleRefresh"
+                                styleClass="refresh-button"/>
+
+                    </HBox>
+
+                    <Label fx:id="messageLabel"
+                           text=""
+                           wrapText="true"
+                           styleClass="message-label"/>
+
+                </VBox>
+
+                <!-- ALLOCATED PARTS TABLE -->
+                <VBox spacing="15" styleClass="table-card">
+
+                    <VBox spacing="5">
+                        <Label text="Allocated Spare Parts"
+                               styleClass="section-title"/>
+
+                        <Label text="Parts allocated to the selected repair."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Allocation Details"
+                               styleClass="table-heading"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Remove Selected"
+                                onAction="#handleRemoveAllocation"
+                                styleClass="delete-button"/>
+                    </HBox>
+
+                    <TableView fx:id="allocationsTable"
+                               prefHeight="330"
+                               styleClass="data-table">
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+
+                        <columns>
+
+                            <TableColumn fx:id="allocationIdColumn"
+                                         text="Allocation ID"
+                                         prefWidth="100"/>
+
+                            <TableColumn fx:id="partIdColumn"
+                                         text="Part ID"
+                                         prefWidth="80"/>
+
+                            <TableColumn fx:id="partNameColumn"
+                                         text="Part Name"
+                                         prefWidth="180"/>
+
+                            <TableColumn fx:id="quantityColumn"
+                                         text="Quantity"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="unitPriceColumn"
+                                         text="Unit Price"
+                                         prefWidth="120"/>
+
+                            <TableColumn fx:id="lineTotalColumn"
+                                         text="Line Total"
+                                         prefWidth="130"/>
+
+                            <TableColumn fx:id="allocatedDateColumn"
+                                         text="Allocated Date"
+                                         prefWidth="160"/>
+
+                        </columns>
+
+                        <placeholder>
+                            <Label text="No spare parts allocated yet."/>
+                        </placeholder>
+
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="12">
+
+                        <Label text="Total Parts Cost:"
+                               styleClass="total-label"/>
+
+                        <Label text="LKR 0.00"
+                               styleClass="grand-total-label"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <Label text="ReTech Repair Management System"
+                       styleClass="copyright-text"/>
+
+            </VBox>
+
+        </ScrollPane>
+    </center>
+
+</BorderPane>

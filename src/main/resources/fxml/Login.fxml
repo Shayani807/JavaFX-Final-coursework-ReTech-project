@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<BorderPane
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.retech.controller.LoginController"
+        prefWidth="950"
+        prefHeight="600"
+        minWidth="950"
+        minHeight="600"
+        maxWidth="950"
+        maxHeight="600"
+        styleClass="login-root"
+        stylesheets="@/css/login.css">
+
+    <!-- LEFT IMAGE PANEL - SIZE VENAS NA 470 x 600 -->
+
+    <left>
+        <VBox
+                prefWidth="470"
+                minWidth="470"
+                maxWidth="470"
+                prefHeight="600"
+                alignment="CENTER"
+                spacing="0"
+                style="-fx-background-color: linear-gradient(to bottom, #1a2f9e, #0d1b6b, #080f3d);">
+
+            <!-- ============ UDATA - LOGO ============ -->
+            <VBox alignment="CENTER" spacing="6" style="-fx-padding: 22 15 8 15;">
+                <HBox alignment="CENTER" spacing="8">
+                    <Label text="🔧"
+                           style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 5 9; -fx-font-size: 18px;" />
+                    <VBox spacing="0">
+                        <Label text="ReTech"
+                               style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" />
+                        <Label text="REPAIR • RESTORE • RETURN"
+                               style="-fx-text-fill: #aab8ff; -fx-font-size: 8px; -fx-font-weight: bold;" />
+                    </VBox>
+                </HBox>
+
+                <HBox alignment="CENTER" spacing="6"
+                      style="-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 50; -fx-padding: 5 12;">
+                    <Label text="⭐⭐⭐⭐⭐  4.9" style="-fx-text-fill: #ffcc00; -fx-font-size: 10px; -fx-font-weight: bold;" />
+                    <Label text="|" style="-fx-text-fill: rgba(255,255,255,0.4); -fx-font-size: 10px;" />
+                    <Label text="5000+ Happy Customers" style="-fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold;" />
+                </HBox>
+            </VBox>
+
+            <!-- ============ IMAGE EKA - MADA ============ -->
+            <ImageView
+                    fitWidth="470"
+                    fitHeight="340"
+                    preserveRatio="true"
+                    smooth="true"
+                    cache="true">
+                <image>
+                    <Image url="@/images/login-banner.png"/>
+                </image>
+            </ImageView>
+
+            <!-- ============ YATA - PROFESSIONAL ============ -->
+            <VBox alignment="CENTER" spacing="10" style="-fx-padding: 10 20 18 20;">
+                <VBox alignment="CENTER" spacing="2">
+                    <Label text="Fix Today... Use Tomorrow..."
+                           style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;" />
+                    <Label text="Your Device, Our Priority"
+                           style="-fx-text-fill: #aab8ff; -fx-font-size: 11px; -fx-font-style: italic;" />
+                </VBox>
+
+                <Separator prefWidth="340" style="-fx-background-color: rgba(255,255,255,0.2);" />
+
+                <HBox alignment="CENTER" spacing="18">
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="⚡" style="-fx-font-size: 15px;" />
+                        <Label text="Same Day" style="-fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold;" />
+                        <Label text="Repair" style="-fx-text-fill: #aab8ff; -fx-font-size: 9px;" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="🛡️" style="-fx-font-size: 15px;" />
+                        <Label text="90 Days" style="-fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold;" />
+                        <Label text="Warranty" style="-fx-text-fill: #aab8ff; -fx-font-size: 9px;" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="👨‍🔧" style="-fx-font-size: 15px;" />
+                        <Label text="Expert" style="-fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold;" />
+                        <Label text="Technicians" style="-fx-text-fill: #aab8ff; -fx-font-size: 9px;" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="2">
+                        <Label text="💰" style="-fx-font-size: 15px;" />
+                        <Label text="Best" style="-fx-text-fill: white; -fx-font-size: 9px; -fx-font-weight: bold;" />
+                        <Label text="Price" style="-fx-text-fill: #aab8ff; -fx-font-size: 9px;" />
+                    </VBox>
+                </HBox>
+
+                <Label text="📞  011-234 5678   •   📍  No. 45, Galle Road, Colombo 03"
+                       style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 9.5px; -fx-font-weight: bold;" />
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- RIGHT LOGIN PANEL - OYAGE EKA MAI, VENAS NA -->
+
+    <center>
+        <VBox
+                alignment="CENTER"
+                spacing="15"
+                prefWidth="480"
+                styleClass="login-panel">
+
+            <padding>
+                <Insets
+                        top="35"
+                        bottom="30"
+                        left="48"
+                        right="48"/>
+            </padding>
+
+            <!-- HEADING -->
+
+            <Label
+                    text="Welcome Back!"
+                    styleClass="login-heading"/>
+
+            <Label
+                    text="Sign in to manage your repair center"
+                    styleClass="login-subheading"/>
+
+            <!-- STATUS -->
+
+            <Label
+                    fx:id="statusLabel"
+                    text=""
+                    wrapText="true"
+                    styleClass="status-label"/>
+
+            <!-- USERNAME -->
+
+            <HBox
+                    alignment="CENTER_LEFT"
+                    spacing="12"
+                    styleClass="input-box">
+
+                <Label
+                        text="👤"
+                        styleClass="field-icon"/>
+
+                <TextField
+                        fx:id="usernameField"
+                        promptText="Enter your username"
+                        styleClass="input-field"
+                        HBox.hgrow="ALWAYS"/>
+
+            </HBox>
+
+            <!-- PASSWORD -->
+
+            <HBox
+                    alignment="CENTER_LEFT"
+                    spacing="12"
+                    styleClass="input-box">
+
+                <Label
+                        text="🔒"
+                        styleClass="field-icon"/>
+
+                <PasswordField
+                        fx:id="passwordField"
+                        promptText="Enter your password"
+                        styleClass="input-field"
+                        HBox.hgrow="ALWAYS"/>
+
+                <TextField
+                        fx:id="visiblePasswordField"
+                        promptText="Enter your password"
+                        visible="false"
+                        managed="false"
+                        styleClass="input-field"
+                        HBox.hgrow="ALWAYS"/>
+
+                <Button
+                        fx:id="togglePasswordButton"
+                        text="👁"
+                        onAction="#togglePasswordVisibility"
+                        styleClass="eye-button"/>
+
+            </HBox>
+
+            <!-- LOGIN BUTTON -->
+
+            <Button
+                    text="➜  Login"
+                    onAction="#handleLogin"
+                    maxWidth="Infinity"
+                    styleClass="login-button"/>
+
+            <!-- CLEAR AND RESET -->
+
+            <HBox spacing="12">
+
+                <Button
+                        fx:id="clearButton"
+                        text="⟳  Clear"
+                        onAction="#handleClear"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="secondary-button"/>
+
+                <Button
+                        fx:id="resetButton"
+                        text="♻  Reset"
+                        onAction="#handleReset"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="secondary-button"/>
+
+            </HBox>
+
+            <!-- DIVIDER -->
+
+            <HBox
+                    alignment="CENTER"
+                    spacing="10">
+
+                <Line
+                        endX="100"
+                        style="-fx-stroke: #d1d5db;"/>
+
+                <Label
+                        text="or"
+                        styleClass="or-label"/>
+
+                <Line
+                        endX="100"
+                        style="-fx-stroke: #d1d5db;"/>
+
+            </HBox>
+
+            <!-- FOOTER -->
+
+            <Label
+                    text="ReTech - Repair Management System"
+                    styleClass="footer-label"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

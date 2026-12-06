@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.retech.controller.RepairHistoryController"
+            prefWidth="1200" prefHeight="750"
+            stylesheets="@../css/repair-history.css"
+            styleClass="history-root">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="235" spacing="12" styleClass="sidebar"
+              BorderPane.alignment="CENTER">
+
+            <VBox spacing="5" styleClass="brand-area">
+                <Label text="ReTech" styleClass="brand-title"/>
+                <Label text="REPAIR MANAGEMENT" styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Separator/>
+
+            <Button text="Dashboard" onAction="#handleDashboard" styleClass="menu-button"/>
+            <Button text="Customers" onAction="#handleCustomers" styleClass="menu-button"/>
+            <Button text="Device Intake" onAction="#handleDeviceIntake" styleClass="menu-button"/>
+            <Button text="Repair Management" onAction="#handleRepairManagement" styleClass="menu-button"/>
+            <Button text="Spare Parts" onAction="#handleSpareParts" styleClass="menu-button"/>
+            <Button text="Parts Allocation" onAction="#handlePartsAllocation" styleClass="menu-button"/>
+            <Button text="Invoice &amp; Payment" onAction="#handleInvoicePayment" styleClass="menu-button"/>
+            <Button text="Repair History" onAction="#handleRepairHistory" styleClass="menu-button active-menu"/>
+            <Button text="Reports" onAction="#handleReports" styleClass="menu-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Logout" onAction="#handleLogout"
+                    styleClass="logout-button"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="history-scroll">
+            <VBox spacing="20" styleClass="main-content">
+
+                <VBox spacing="5">
+                    <Label text="Repair History" styleClass="page-title"/>
+                    <Label text="View and track all previous repair records"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- SEARCH AND FILTER -->
+                <VBox spacing="15" styleClass="form-card">
+
+                    <Label text="Search &amp; Filter Repairs"
+                           styleClass="section-title"/>
+
+                    <GridPane hgap="15" vgap="12">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <Label text="Search Repair / Customer / Device"
+                               styleClass="field-label"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+                        <Label text="Repair Status"
+                               styleClass="field-label"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <TextField fx:id="searchField"
+                                   promptText="Enter repair ID, customer or device..."
+                                   styleClass="input-field"
+                                   onKeyReleased="#handleSearch"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                        <ComboBox fx:id="statusFilterComboBox"
+                                  promptText="All Statuses"
+                                  maxWidth="Infinity"
+                                  onAction="#handleFilter"
+                                  styleClass="combo-box"
+                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="From Date"
+                               styleClass="field-label"
+                               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+                        <Label text="To Date"
+                               styleClass="field-label"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <DatePicker fx:id="fromDatePicker"
+                                    promptText="Start date"
+                                    maxWidth="Infinity"
+                                    styleClass="date-picker"
+                                    GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+                        <DatePicker fx:id="toDatePicker"
+                                    promptText="End date"
+                                    maxWidth="Infinity"
+                                    styleClass="date-picker"
+                                    GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button text="Apply Date Filter"
+                                onAction="#handleDateFilter"
+                                styleClass="primary-button"/>
+
+                        <Button text="Clear Filters"
+                                onAction="#handleClearFilters"
+                                styleClass="secondary-button"/>
+
+                        <Button text="Refresh"
+                                onAction="#handleRefresh"
+                                styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- REPAIR TABLE -->
+                <VBox spacing="12" styleClass="form-card">
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Repair Records"
+                               styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="recordCountLabel"
+                               text="Total Records: 0"
+                               styleClass="count-label"/>
+                    </HBox>
+
+                    <TableView fx:id="historyTable"
+                               prefHeight="300"
+                               styleClass="history-table">
+
+                        <columns>
+                            <TableColumn fx:id="repairIdColumn"
+                                         text="Repair ID" prefWidth="100"/>
+
+                            <TableColumn fx:id="customerColumn"
+                                         text="Customer" prefWidth="130"/>
+
+                            <TableColumn fx:id="deviceColumn"
+                                         text="Device" prefWidth="110"/>
+
+                            <TableColumn fx:id="brandModelColumn"
+                                         text="Brand / Model" prefWidth="130"/>
+
+                            <TableColumn fx:id="receivedDateColumn"
+                                         text="Received Date" prefWidth="110"/>
+
+                            <TableColumn fx:id="completionDateColumn"
+                                         text="Est. Completion" prefWidth="110"/>
+
+                            <TableColumn fx:id="statusColumn"
+                                         text="Status" prefWidth="130"/>
+
+                            <TableColumn fx:id="invoiceTotalColumn"
+                                         text="Invoice Total (LKR)" prefWidth="130"/>
+                        </columns>
+
+                    </TableView>
+
+                    <Label fx:id="messageLabel"
+                           text=""
+                           wrapText="true"
+                           styleClass="message-label"/>
+                </VBox>
+
+                <!-- DETAILS -->
+                <VBox spacing="15" styleClass="form-card">
+
+                    <Label text="Selected Repair Details"
+                           styleClass="section-title"/>
+
+                    <GridPane hgap="15" vgap="12">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <Label text="Repair Reference"
+                               styleClass="field-label"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+                        <Label text="Customer"
+                               styleClass="field-label"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <TextField fx:id="repairRefField"
+                                   editable="false"
+                                   styleClass="input-field"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="customerDetailsField"
+                                   editable="false"
+                                   styleClass="input-field"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Device Details"
+                               styleClass="field-label"
+                               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+                        <Label text="Technician"
+                               styleClass="field-label"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <TextField fx:id="deviceDetailsField"
+                                   editable="false"
+                                   styleClass="input-field"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+                        <TextField fx:id="technicianField"
+                                   editable="false"
+                                   styleClass="input-field"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Diagnosis"
+                               styleClass="field-label"
+                               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+
+                        <Label text="Technician Notes"
+                               styleClass="field-label"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                        <TextArea fx:id="diagnosisArea"
+                                  editable="false"
+                                  prefRowCount="3"
+                                  wrapText="true"
+                                  styleClass="input-field"
+                                  GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+
+                        <TextArea fx:id="technicianNotesArea"
+                                  editable="false"
+                                  prefRowCount="3"
+                                  wrapText="true"
+                                  styleClass="input-field"
+                                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button text="View Allocated Parts"
+                                onAction="#handleViewParts"
+                                styleClass="primary-button"/>
+
+                        <Button text="View Invoice"
+                                onAction="#handleViewInvoice"
+                                styleClass="secondary-button"/>
+
+                        <Button text="Clear Details"
+                                onAction="#handleClearDetails"
+                                styleClass="secondary-button"/>
+                    </HBox>
+
+                </VBox>
+
+                <Label text="ReTech Repair Management System"
+                       styleClass="footer-label"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
